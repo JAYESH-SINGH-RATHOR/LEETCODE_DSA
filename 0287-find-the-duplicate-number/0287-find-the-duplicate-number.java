@@ -1,7 +1,7 @@
 class Solution {
     public int findDuplicate(int[] nums) {
         int n = nums.length;
-        int freq[] = new int[n];
+        int freq[] = new int[n + 1];
         for(int e : nums){
             freq[e]++;
             if(freq[e] > 1){
