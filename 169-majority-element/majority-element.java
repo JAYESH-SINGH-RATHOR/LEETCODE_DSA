@@ -1,12 +1,20 @@
 class Solution {
     public int majorityElement(int[] nums) {
-        int count = 0, candidate = 0;
-        for (int i = 0; i < nums.length; i++) {
-            if (count == 0) {
-                candidate = nums[i];
+        Map<Integer , Integer> map  =new HashMap<>();
+        int minele = nums.length / 2;
+        for(int e :nums){
+            if(!map.containsKey(e)){
+                map.put(e , 1);
+            }else{
+                int freq = map.get(e);
+                map.put(e , freq + 1);
             }
-            count += (nums[i] == candidate) ? 1 : -1;
         }
-        return candidate;
+        for(int e : map.keySet()){
+            if(map.get(e) > minele){
+                return e;
+            }
+        }
+        return -1;
     }
 }
