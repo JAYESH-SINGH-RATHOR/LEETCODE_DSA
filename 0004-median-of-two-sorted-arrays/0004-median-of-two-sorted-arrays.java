@@ -2,29 +2,32 @@ class Solution {
     public double findMedianSortedArrays(int[] nums1, int[] nums2) {
         int n = nums1.length;
         int m = nums2.length;
-        int res[] = new int[n + m];
-        int i = 0, j = 0;
+        int left = 0;
+        int right = 0;
         int idx = 0;
-        while(i < n && j < m){
-            if(nums1[i] <= nums2[j]){
-                res[idx++] = nums1[i++];
+        int mergearr[] = new int[n + m];
+        while(left < n && right < m){
+            if(nums1[left] <= nums2[right]){
+                mergearr[idx++] = nums1[left++];
             }else{
-                res[idx++] = nums2[j++];
+                mergearr[idx++] = nums2[right++];
             }
         }
-        while(i < n){
-            res[idx++] = nums1[i];
-            i++;
+        while(left < n){
+            mergearr[idx++] = nums1[left++];
         }
-        while(j < m){
-            res[idx++] = nums2[j];
-            j++;
+        while(right < m){
+            mergearr[idx++] = nums2[right++];
         }
-        int totallength = res.length;
-        if(totallength % 2 == 1){
-            return res[totallength / 2];
+        for(int e : mergearr){
+            System.out.print(e + " ");
+        }
+        int total_length = mergearr.length;
+
+        if(total_length % 2 == 1){
+            return mergearr[total_length / 2];
         }else{
-            return (res[totallength / 2] + res[totallength / 2 - 1]) / 2.0;
+            return (mergearr[total_length / 2] + mergearr[total_length / 2 - 1]) / 2.0;
         }
     }
 }
