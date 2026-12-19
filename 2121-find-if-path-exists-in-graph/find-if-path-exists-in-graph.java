@@ -12,7 +12,6 @@ class Solution {
             adj.get(v).add(u);
         }
         Queue<Integer> q = new LinkedList<>();
-        visited[source] = true;
         q.add(source);
         while(!q.isEmpty()){
             int curr = q.remove();
