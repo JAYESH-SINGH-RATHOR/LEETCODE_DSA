@@ -26,7 +26,7 @@ class Solution {
         for (int e : nums) {
             freq[e]++;
         }
-        for (int i = 0; i < nums.length; i++) {
+        for (int i = 1; i <= nums.length; i++) {
             if (freq[i] == 2) {
                 res.add(i);
             }
